@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "API Test";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>API Connection Test</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">API URL:</dt>
+                        <dd class="col-sm-9"><code>@ViewBag.ApiUrl</code></dd>
+                        
+                        <dt class="col-sm-3">Status:</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @(ViewBag.ApiStatus == "Connected" ? "bg-success" : "bg-danger")">
+                                @ViewBag.ApiStatus
+                            </span>
+                        </dd>
+                    </dl>
+                    
+                    <div class="mt-4">
+                        <h5>Troubleshooting Steps:</h5>
+                        <ol>
+                            <li><strong>Check if API is running:</strong> Make sure your API project is running on port 5000</li>
+                            <li><strong>Verify endpoint:</strong> The API should have <code>POST /api/Auth/login</code> and <code>POST /api/Auth/register</code> endpoints</li>
+                            <li><strong>Database connection:</strong> Ensure the API can connect to the database</li>
+                            <li><strong>CORS settings:</strong> If API is on different port, CORS might need to be configured</li>
+                            <li><strong>User registration:</strong> Make sure you have registered a user before trying to login</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a asp-action="Login" class="btn btn-primary">Try Login</a>
+                        <a asp-action="Register" class="btn btn-secondary">Register User</a>
+                        <a asp-action="TestApi" class="btn btn-info">Refresh Test</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
